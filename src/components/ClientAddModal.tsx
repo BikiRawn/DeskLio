@@ -1,19 +1,54 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
+import clientDBservice from "../appwrite/appwriteCLT";
 
-type ClientFormData = {
-  name: string;
-  email: string;
-  phone: string;
-};
+  type ClientFormValues = {
+    name: string;
+    email: string;
+    phone: string;
+    project: string;
+    userId?:string,
+    userName?:string
+  };
 
 interface ClientAddModalProps {
-  onAddClient: (client: ClientFormData) => void;
+  onAddClient: (data: ClientFormValues) => void | Promise<void>;
 }
 
 export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
+  
   const [isModalOpen, setModalOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const modalRef = useRef<HTMLDivElement>(null);
+
+  const { register, handleSubmit, reset, formState: { errors },} = useForm<ClientFormValues>()
+  const user = useSelector((state:RootState)=> state.auth.data)
+  const onSubmit:SubmitHandler<ClientFormValues> = async (data) => {
+    if (!user?.$id) {
+      console.log("User not logged in");
+      return;
+    }
+
+    try {
+      const clientInfo = await clientDBservice.createData({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        project: data.project,
+        userId: user.$id,
+        userName: user.name ?? "Unknown",
+      })
+
+      await onAddClient(clientInfo);
+      console.log(clientInfo);
+      reset();
+      setModalOpen(false);
+
+    } catch (error) {
+      console.log(error) 
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -31,11 +66,9 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
     };
   }, [isModalOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onAddClient(formData);
+  const closeModal = () => {
     setModalOpen(false);
-    setFormData({ name: "", email: "", phone: "" });
+    reset();
   };
 
   return (
@@ -46,100 +79,129 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
       >
         + Add Client
       </button>
-      
+
       {isModalOpen && (
-        <div className="fixed z-50 inset-0 overflow-y-auto">
-          <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div className="fixed inset-0 bg-gray-900/50 dark:bg-black/70 transition-opacity"></div>
+        <div className="fixed inset-0 z-50 overflow-y-auto">
+          <div className="fixed inset-0 z-40 bg-gray-900/50 dark:bg-black/70 transition-opacity" />
 
-            <span className="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
-
-            <div 
+          <div className="relative z-50 flex min-h-screen items-center justify-center px-4 py-6">
+            <div
               ref={modalRef}
-              className="inline-block align-bottom bg-white dark:bg-(--zd11-color) rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full"
+              className="w-full max-w-lg rounded-2xl bg-white p-6 text-left shadow-2xl dark:bg-(--zd11-color)"
             >
-              <form onSubmit={handleSubmit}>
-                <div className="px-6 pt-6 pb-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                      Add Client
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => setModalOpen(false)}
-                      className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-                    >
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    </button>
-                  </div>
-                  
-                  <p className="text-sm text-gray-600 dark:text-(--zd5-color) mb-6">
-                    Enter client details to add them to your list.
-                  </p>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        placeholder="Your name"
-                        required
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Email
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        placeholder="your@email.com"
-                        required
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Phone
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        placeholder="9876543210"
-                        required
-                      />
-                    </div>
-                  </div>
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                  Add Client
+                </h3>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                >
+                  <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <p className="mb-6 text-sm text-gray-600 dark:text-(--zd5-color)">
+                Enter client details to add them to your list.
+              </p>
+
+              <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Client Name
+                  </label>
+                  <input
+                    {...register("name", { required: "Name is required" })}
+                    placeholder="Client name"
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Email
+                  </label>
+                  <input
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Invalid email",
+                      },
+                    })}
+                    placeholder="Clients email"
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Phone
+                  </label>
+                  <input
+                    type="tel"
+                    {...register("phone", {
+                      required: "Phone is required",
+                      pattern: {
+                        value: /^[0-9]{10}$/,
+                        message: "Enter valid 10 digit number",
+                      },
+                    })}
+                    placeholder="Clients number"
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>
+                  )}
                 </div>
                 
-                <div className="bg-gray-50 dark:bg-zinc-900 px-6 py-4 sm:flex sm:flex-row-reverse gap-3">
-                  <button
-                    type="submit"
-                    className="w-full inline-flex justify-center rounded-lg shadow-sm px-5 py-2.5 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:w-auto transition-all duration-200"
-                  >
-                    Save Client
-                  </button>
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Project
+                  </label>
+                  <input
+                    type="number"
+                    {...register("project", { required: "Project is required" })}
+                    placeholder="Client project"
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                  />
+                  {errors.project && (
+                    <p className="mt-1 text-xs text-red-500">{errors.project.message}</p>
+                  )}
+                </div>
+
+                <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                   <button
                     type="button"
-                    onClick={() => setModalOpen(false)}
-                    className="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 dark:border-zinc-600 shadow-sm px-5 py-2.5 bg-white dark:bg-zinc-800 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-700 sm:mt-0 sm:w-auto transition-all duration-200"
+                    onClick={closeModal}
+                    className="rounded-lg border border-gray-300 bg-white px-5 py-2.5 font-medium text-gray-700 transition hover:bg-gray-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-gray-200 dark:hover:bg-zinc-700"
                   >
                     Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[#155DFC] px-5 py-2.5 font-semibold text-white transition hover:bg-[#0F4CD7]"
+                  >
+                    Save Client
                   </button>
                 </div>
               </form>

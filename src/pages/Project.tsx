@@ -6,7 +6,7 @@ function Project(){
 
     return (
         <>
-        <Container classname={'py-8 px-12'}>
+        <Container classname={'py-8 px-12 min-h-dvh'}>
             <div className="space-y-6">
                     
                 <div className="flex items-center justify-between">

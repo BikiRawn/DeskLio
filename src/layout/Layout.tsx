@@ -18,9 +18,9 @@ function Layout() {
                     <div className="flex-1 overflow-y-auto">
                     <Outlet />
                     </div>
+                    <Footer />
                 </div>
             </div>
-            <Footer />
         </div>
     )
 }

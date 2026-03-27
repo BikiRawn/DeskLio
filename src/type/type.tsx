@@ -10,6 +10,15 @@ export type ProjectDocument = Models.Document & {
     userName?: string;
 };
 
+export type ClientsDocument = Models.Document & {
+    name: string;
+    email: string;
+    phone: string;
+    project: string;
+    userId?: string;
+    userName?:string
+};
+
 export type Projectsdata = {
     id: number;
     projectname: string;

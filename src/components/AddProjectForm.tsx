@@ -11,7 +11,8 @@ export default function AddProjectForm() {
         project:string,
         client:string,
         status:string,
-        time:string ,
+        time:string,
+        userId?:string,
         userName?:string
     }
 
