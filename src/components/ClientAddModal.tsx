@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
-import clientDBservice from "../appwrite/appwriteCLT";
 
   type ClientFormValues = {
     name: string;
@@ -31,17 +30,11 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
     }
 
     try {
-      const clientInfo = await clientDBservice.createData({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        project: data.project,
+      await onAddClient({
+        ...data,
         userId: user.$id,
         userName: user.name ?? "Unknown",
-      })
-
-      await onAddClient(clientInfo);
-      console.log(clientInfo);
+      });
       reset();
       setModalOpen(false);
 

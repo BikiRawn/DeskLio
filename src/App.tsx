@@ -6,12 +6,13 @@ import Project from "./pages/Project"
 import Root from "./components/Root"
 import SignUpLogin from "./components/SignUpLogin"
 import Unauthorised from "./components/Unauthorised"
-import ProtectedRoute from "./components/ProtectedRoute"
 import { useEffect } from "react"
 import appwriteService from "./appwrite/appwrite"
 import { useDispatch } from "react-redux"
 import type { AppDispatch } from "./store/store"
 import { clearInfo, setUserInfo } from "./store/authSlice"
+import ClientDetails from './pages/ClientDetails'
+import ProjectDetails from "./pages/ProjectDetails"
 
 function App() {
 
@@ -60,6 +61,20 @@ function App() {
           element={
             // <ProtectedRoute>
               <Project/>
+            // </ProtectedRoute>
+          }/>
+        <Route 
+          path="/client/:id" 
+          element={
+            // <ProtectedRoute>
+              <ClientDetails/>
+            // </ProtectedRoute>
+          }/>
+        <Route 
+          path="/project/:id" 
+          element={
+            // <ProtectedRoute>
+              <ProjectDetails/>
             // </ProtectedRoute>
           }/>
       </Route>

@@ -64,6 +64,18 @@ export class DBAppwriteService {
         )
     }
 
+    async getDataById(id: string){
+        try {
+            return await this.databases.getDocument<ProjectDocument>(
+                conf.appwriteDatabaseId,
+                conf.appwriteCollectionId,
+                id
+            )
+        } catch (error) {
+            throw error
+        }
+    }
+
     async listData(userId:string){
         try {
             return await this.databases.listDocuments<ProjectDocument>(

@@ -12,6 +12,7 @@ import type { RootState, AppDispatch } from "../store/store";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useRef, useEffect } from "react"; 
 import { useNavigate } from "react-router-dom";
+import {AnimatePresence, motion} from 'motion/react'
 
 type SlideOption = {
   name: string;
@@ -123,14 +124,22 @@ function Sidebar() {
           </div>
 
           {/* Dropdown */}
-          {isOpen && (
-            <div onClick={handleLogOut} className="w-full z-99 absolute left-0 -top-16 bg-(--zd18-color) dark:bg-(--zd18-color) rounded-xl shadow-lg py-2">
-              <h1 className="w-full text-left flex justify-between items-center px-5 py-2 text-sm text-white font-medium hover:bg-(--zd19-color) rounded-lg transition">
-                Logout
-                <RxExit/>
-              </h1>
-            </div>
-          )}
+          <AnimatePresence>
+              {isOpen && (
+                <motion.div
+                key='dropdown'
+                initial={{ opacity: 0, y: 15}}
+                animate={{ opacity: 1, y: 0}}
+                exit={{ opacity: 0, y: 15}}
+                transition={{ duration: 0.2 }}
+                onClick={handleLogOut} className="w-full z-99 absolute left-0 -top-17.5 bg-(--zd18-color) dark:bg-(--zd18-color) rounded-xl shadow-lg py-2">
+                  <h1 className="w-full text-left flex justify-between items-center px-5 py-2 text-sm text-white font-medium hover:bg-(--zd19-color) rounded-lg transition">
+                    Logout
+                    <RxExit/>
+                  </h1>
+                </motion.div>
+              )}
+            </AnimatePresence>
         </div>
       </div>
     </div>

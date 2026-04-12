@@ -13,10 +13,11 @@ import RecentProject from "../components/RecentProject.tsx";
 function Dashboard() {
 
     // Dynamic Data Table //
+        const clientData = useSelector((state:RootState) => state.clients.clients)
         const tableData = useSelector((state:RootState) => state.projects.data)
     
         //It's check and calculate how many client are there
-        const totalClients = new Set(tableData.map((p) => (p.client))).size;
+        const totalClients = new Set(clientData.map((p) => (p.name))).size;
         
         //It's check and calculate how active projects are there
         const activeProjects = tableData.filter((p) => (p.status === "In Progress")).length;

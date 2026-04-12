@@ -1,21 +1,26 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import clientDBservice from '../appwrite/appwriteCLT'
+import dbAppwriteService from '../appwrite/appwriteDB'
 import ClientAddModal from '../components/ClientAddModal'
 import Container from '../layout/Container'
-import type { RootState } from '../store/store'
-import type { ClientsDocument } from '../type/type'
+import type { AppDispatch, RootState } from '../store/store'
+import { addClient, deleteClient, setClients } from '../store/addClientSlice'
+import { deletePoject } from '../store/addProjectSlice'
+import { useNavigate } from 'react-router-dom'
 
 function Clients() {
-    const [clients, setClients] = useState<ClientsDocument[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const user = useSelector((state: RootState) => state.auth.data);
+    const clients = useSelector((state: RootState) => state.clients.clients);
+    const dispatch = useDispatch<AppDispatch>();
+    const navigate = useNavigate()
 
     useEffect(() => {
         const loadClients = async () => {
             if (!user?.$id) {
-                setClients([]);
+                dispatch(setClients([]));
                 setLoading(false);
                 return;
             }
@@ -24,7 +29,7 @@ function Clients() {
                 setLoading(true);
                 setError(null);
                 const response = await clientDBservice.getClientList(user.$id);
-                setClients(response.documents);
+                dispatch(setClients(response.documents));
             } catch (err) {
                 setError(err instanceof Error ? err.message : 'Failed to fetch clients');
             } finally {
@@ -33,7 +38,7 @@ function Clients() {
         };
 
         loadClients();
-    }, [user?.$id]);
+    }, [dispatch, user?.$id]);
 
     type Client = {
         name: string; 
@@ -55,17 +60,46 @@ function Clients() {
                 userId: user.$id,
                 userName: user.name ?? 'None',
             });
-            setClients((prevClients) => [newClient, ...prevClients]);
+            dispatch(addClient(newClient));
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to add client');
         }
     };
 
+    //delete project when deleting the client
     const handleDeleteClient = async (id: string) => {
+        if (!user?.$id) {
+            setError('Please login to delete clients');
+            return;
+        }
+
         try {
             setError(null);
+
+            const targetClient = clients.find((client) => client.$id === id);
+
+            if (!targetClient) {
+                throw new Error('Client not found');
+            }
+
+            const allProjects = await dbAppwriteService.listData(user.$id);
+            const clientName = targetClient.name.trim().toLowerCase();
+
+            const matchedProjects = allProjects.documents.filter((project) =>
+                project.client.trim().toLowerCase() === clientName
+            );
+
+            await Promise.all(
+                matchedProjects.map((project) => dbAppwriteService.deleteData(project.$id))
+            );
+
             await clientDBservice.deleteClient(id);
-            setClients((prevClients) => prevClients.filter((client) => client.$id !== id));
+
+            matchedProjects.forEach((project) => {
+                dispatch(deletePoject(project.$id));
+            });
+
+            dispatch(deleteClient(id));
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to delete client');
         }
@@ -109,18 +143,24 @@ function Clients() {
                                     </tr>
                                 </tbody>
                             ) : clients && clients.length > 0 ? (
-                                <tbody className="divide-y divide-stone-200 dark:divide-(--zd125-color)">
+                                <tbody className="divide-y divide-stone-200 dark:divide-(--zd12-color)">
                                     {clients.map((prop) => (
-                                        <tr key={prop.$id} className="group dark:bg-[#18181b] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                                        <tr onClick={()=> navigate(`/client/${prop.$id}`)} key={prop.$id} className="group cursor-pointer dark:bg-[#18181b] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
                                             <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd1-color)">{prop.name}</td>
-                                            <td className="capitalize px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.email}</td>
-                                            <td className="capitalize px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.phone}</td>
-                                            <td className="capitalize px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.project}</td>
-                                            <td
-                                                className="capitalize px-6 py-4 text-sm text-red-500 dark:text-red-500 cursor-pointer"
-                                                onClick={() => handleDeleteClient(prop.$id)}
-                                            >
-                                                Delete
+                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.email}</td>
+                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.phone}</td>
+                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.project}</td>
+                                            <td className="px-6 py-4 text-sm text-red-500 dark:text-red-500">
+                                                <button
+                                                    type="button"
+                                                    className="cursor-pointer"
+                                                    onClick={(event) => {
+                                                        event.stopPropagation();
+                                                        void handleDeleteClient(prop.$id);
+                                                    }}
+                                                >
+                                                    Delete
+                                                </button>
                                             </td>
                                         </tr>
                                     ))}
@@ -142,7 +182,6 @@ function Clients() {
                 </div>
                 
             </div>
-
         </Container>
         </>
     )

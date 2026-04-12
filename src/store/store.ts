@@ -1,11 +1,13 @@
 import {configureStore} from '@reduxjs/toolkit'
 import authSliceReducer from '../store/authSlice'
 import addProjectSliceReducer from '../store/addProjectSlice'
+import addClientSliceReducer from '../store/addClientSlice'
 
 const store = configureStore({
     reducer:{
         auth:authSliceReducer,
-        projects:addProjectSliceReducer
+        projects:addProjectSliceReducer,
+        clients:addClientSliceReducer
     }
 });
 

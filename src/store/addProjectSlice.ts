@@ -23,7 +23,7 @@ const addProjectSlice = createSlice({
         },
         updateProjectStatus: (state, action) => {
             const { id, status } = action.payload
-            const project = state.data.find(p => p.$id === id)
+            const project = state.data.find((p) => p.$id === id)
             if(project){
                 project.status = status
             }
