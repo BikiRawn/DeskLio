@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react'
+import { GridBackgroundDemo } from './GridBackground';
  
 interface Props {
     children: ReactNode;
@@ -8,9 +9,11 @@ interface Props {
 function Container({children, classname=''}: Props) {
 
     return (
-        <div className={`relative font-one w-full h-full bg-(--zd9-color) dark:bg-(--zdark-color) ${classname}`}>
-            {children}
-        </div>
+        <GridBackgroundDemo>
+            <div className={`relative font-one w-full h-full ${classname}`}>
+                {children}
+            </div>
+        </GridBackgroundDemo>
     )
 }
 

@@ -18,7 +18,7 @@ function Topbar() {
     <div style={{position:'sticky', top:'0'}} className="z-20 relative h-16 flex items-center justify-between px-8 py-5 bg-(--zd5-color)/80 dark:bg-(--zdark-color) backdrop-blur-md border-b border-gray-200 dark:border-(--zdark-color)">
       
       {/* styling */}
-      <div className="opacity-0 dark:opacity-100 absolute bottom-0 left-0 w-full h-[1.5px] bg-[linear-gradient(to_right,var(--zd1-color)_0%,var(--zd1-color)_35%,rgba(8,155,220,0.6)_85%,transparent_100%)]"></div> 
+      <div className="opacity-0 dark:opacity-100 absolute bottom-0 left-0 w-full h-[1.5px] bg-[linear-gradient(to_right,var(--zd11-color)_0%,var(--zd11-color)_35%,rgba(8,155,220,0.6)_85%,transparent_100%)]"></div> 
       {/* styling */}
 
       {/* Welcome */}

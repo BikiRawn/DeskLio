@@ -89,6 +89,7 @@ function ProjectsTable() {
     }
 
     return (
+        <>
         <div className="bg-(--zd5-color) dark:bg-(--zdark-color) rounded-[10px] border border-stone-200 dark:border-(--zd12-color) shadow-sm overflow-hidden">
             <div className="max-h-[28em] overflow-y-auto">
                 <table className="w-full text-left">
@@ -102,14 +103,14 @@ function ProjectsTable() {
                     </thead>
 
                     {projectData && projectData.length > 0 ? (
-                        <tbody className="divide-y divide-stone-200 dark:divide-(--zd125-color) mask-b-from-90%">
+                        <tbody className="divide-y divide-stone-200 dark:divide-(--zd125-color)">
                             {projectData.map((prop) => (
                                 <tr
                                     key={prop.$id}
                                     onClick={() => openProjectDetails(prop.$id)}
-                                    className="group dark:bg-[#18181b] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer"
+                                    className="group dark:bg-[#27272a] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer"
                                 >
-                                    <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd1-color)">{prop.name}</td>
+                                    <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd5-color)">{prop.name}</td>
                                     <td className="capitalize px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.client}</td>
                                     <td className="px-6 py-4">
                                         <select
@@ -154,6 +155,7 @@ function ProjectsTable() {
                 </table>
             </div>
         </div>
+        </>
     )
 }
 

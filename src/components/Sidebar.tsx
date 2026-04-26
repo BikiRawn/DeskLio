@@ -77,7 +77,7 @@ function Sidebar() {
     <div style={{position:'sticky', top:'0'}} className="relative w-65 h-screen bg-(--side-barbg) text-gray-300 dark:bg-(--zdark-color) flex flex-col justify-between px-6 py-8">
       
       {/* styling */}
-      <div className="opacity-0 dark:opacity-100 absolute right-0 inset-y-0 w-[1.5px] h-full bg-[linear-gradient(to_bottom,#089BDC_0%,#089BDC_35%,rgba(8,155,220,0.6)_85%,transparent_100%)]"></div>
+      <div className="opacity-0 dark:opacity-100 absolute right-0 inset-y-0 w-[1.5px] h-full bg-[linear-gradient(to_bottom,#155DFC_0%,#155DFC_35%,rgba(8,155,220,0.6)_85%,transparent_100%)]"></div>
       {/* styling */}
 
       <div>

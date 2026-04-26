@@ -145,8 +145,8 @@ function Clients() {
                             ) : clients && clients.length > 0 ? (
                                 <tbody className="divide-y divide-stone-200 dark:divide-(--zd12-color)">
                                     {clients.map((prop) => (
-                                        <tr onClick={()=> navigate(`/client/${prop.$id}`)} key={prop.$id} className="group cursor-pointer dark:bg-[#18181b] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                                            <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd1-color)">{prop.name}</td>
+                                        <tr onClick={()=> navigate(`/client/${prop.$id}`)} key={prop.$id} className="group cursor-pointer dark:bg-[#27272a] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                                            <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd5-color)">{prop.name}</td>
                                             <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.email}</td>
                                             <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.phone}</td>
                                             <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.project}</td>

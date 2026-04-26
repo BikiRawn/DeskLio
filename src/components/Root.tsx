@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
+import { EncryptedText } from "./Encrypted-text";
+import { MacbookScroll } from "./Macbook-scroll";
 
 function Root() {
 
@@ -37,7 +39,7 @@ function Root() {
 
   return (
     <Container>
-        <section className="relative w-full h-full bg-white dark:bg-(--zdark-color)">
+        {/* <section className="relative w-full h-full bg-white dark:bg-(--zdark-color)">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-15 pb-20">
             <div className="text-center mb-16">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-medium mb-8">
@@ -129,6 +131,59 @@ function Root() {
                 ))}
             </div>
             </div>
+        </section> */}
+        <section className="relative pt-20 pb-10 bg-white dark:bg-[#030303] text-black dark:text-white min-h-screen flex items-center justify-center px-6 overflow-hidden">
+          
+          {/* Glow Effect */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-100 dark:bg-(--zd11-color)/20 blur-[120px] rounded-full pointer-events-none" />
+
+          <div className="relative z-10 max-w-5xl text-center space-y-8">
+            
+            <div className="flex justify-center">
+              <span className="px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-[10px] font-bold uppercase tracking-[0.3em] text-(--zd11-color) dark:text-(--zd11-color) backdrop-blur-sm">
+                Introducing Desklio
+              </span>
+            </div>
+
+            <h1 className="capitalize text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1]">
+              <EncryptedText revealDelayMs={50} text="Making work more than just management."/>
+            </h1>
+              {/* <span className="bg-clip-text text-transparent bg-linear-to-b from-black to-black/40 dark:from-white dark:to-white/40">
+                just management.
+              </span> */}
+
+            <p className="mt-4 text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
+              <EncryptedText revealDelayMs={20} text="Simplify projects, scale clients, and master workflows. 
+              Stay organized, move faster, and grow smarter"/> — <span className="text-black dark:text-white font-medium">all in one place.</span>
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              
+              <button className="px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-bold rounded-2xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-all duration-300 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95">
+                Get Started Free
+              </button>
+              
+              <button className="px-8 py-4 bg-transparent text-black dark:text-white font-semibold rounded-2xl border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 flex items-center gap-2 group">
+                Watch Demo
+                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            
+            {/* Laptop animation */}
+                <MacbookScroll/>
+            {/* Laptop animation */}
+
+
+            <div className="pt-16 opacity-40">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold">
+                Trusted by creators worldwide
+              </p>
+            </div>
+
+          </div>
         </section>
     </Container>
   );

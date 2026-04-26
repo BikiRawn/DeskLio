@@ -82,7 +82,7 @@ export default function SignUpLogin() {
       {/* Login Card */}
       <div className="relative z-10 w-4/5 sm:w-1/2 md:w-110 px-8 py-8 rounded-2xl  bg-white/95 backdrop-blur-xl shadow-[0px_20px_60px_rgba(0,0,0,0.35)] border border-white/30">
         <h2 className="text-2xl font-semibold text-[#0F172A] mb-6">
-          {isLogin ? "Welcome Back 👋" : "Create your account"}
+          {isLogin ? "Welcome Back" : "Create your account"}
         </h2>
 
         {!isLogin ? (

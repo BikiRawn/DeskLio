@@ -1,24 +1,33 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-   --zd1-color:#089BDC;
+
+    /* font family */
+    --font-one: 'Inter', sans-serif;
+    --font-display: 'Manrope', sans-serif;
+    /* font family */
+
+   /* --zd1-color:#089BDC; */
+   --zd1-color:#155DFC;
    --zd2-color:#089cdc31;
    --zd3-color:#ff8c00;
    --zd4-color:#ffc36861;
    --zd5-color:#ffffff;
    --zd6-color:#000000;
-   --zdark-color:#212121;
+   /* --zdark-color:#212121; */
+   --zdark-color:#030303;
    --zd7-color:#828282;
    --zd8-color:#181818;
    --zd9-color:#F8FAFC;
    --zd10-color:#eff6ff;
    --zd11-color:#155DFC;
    --zd11a-color:#0F4CD7;
-   --zd12-color:#0D1117;
+   --zd12-color:#171717;
    --zd13-color:#6a7282;
    --zd14-color:#1e2939;
    --zd15-color:#0B1120;
@@ -101,9 +110,15 @@
 
     --body-bg:var(--zd5-color);
     --body-text:var(--zd6-color);
+}
 
-    /* font family */
-    --font-one: 'Inter', sans-serif;
-    --font-two: 'Sora', sans-serif;
-    /* font family */
+body {
+    background-color: var(--body-bg);
+    color: var(--body-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark {
+    --body-bg: var(--zdark-color);
+    --body-text: var(--zd5-color);
 }
