@@ -162,6 +162,13 @@ export function HeroSection() {
                                         width="2700"
                                         height="1440"
                                     />
+                                    <img
+                                        className="bg-background aspect-24/11.5 relative rounded-2xl object-cover dark:hidden"
+                                        src={heroScreen}
+                                        alt="app screen"
+                                        width="2700"
+                                        height="1440"
+                                    />
                                 </div>
                             </div>
                         </AnimatedGroup>
