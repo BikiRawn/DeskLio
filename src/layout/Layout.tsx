@@ -15,7 +15,7 @@ function Layout() {
             <div className="flex flex-1 min-h-0">
                     {/* Side Bar */}
                     <AnimatePresence>
-                        {userStatus && 
+                        {userStatus &&
                         <motion.div
                         key='sidebar'
                         initial={{opacity:0 , x:-80}}

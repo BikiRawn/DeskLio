@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -10,6 +11,7 @@
     /* font family */
     --font-one: 'Inter', sans-serif;
     --font-display: 'Manrope', sans-serif;
+    --font-satoshi: 'Satoshi', sans-serif;
     /* font family */
 
    /* --zd1-color:#089BDC; */
@@ -88,12 +90,44 @@
     /* Status */
     --rc30: #ef4444;
     --rc31: #eab308;
-    
+
     /* for Root */
+
+    /* shadcn/ui raw tokens (referenced directly via var(--x) in pasted blocks) */
+    --background: var(--zd5-color);
+    --border: var(--rc24);
+}
+
+.dark {
+    --background: var(--zdark-color);
+    --border: var(--rc25);
 }
 
 
-@theme inline {
+@theme {
+    /* Site-wide font. Hero opts out via the font-hero utility below. */
+    --font-sans: var(--font-satoshi);
+    --font-hero: var(--font-one);
+
+    /* shadcn/ui button + component tokens, mapped to the existing palette above */
+    --color-background:var(--zd5-color);
+    --color-foreground:var(--zd6-color);
+    --color-primary:var(--zd11-color);
+    --color-primary-foreground:var(--zd5-color);
+    --color-secondary:var(--zd9-color);
+    --color-secondary-foreground:var(--zd6-color);
+    --color-accent:var(--zd10-color);
+    --color-accent-foreground:var(--zd11-color);
+    --color-destructive:var(--rc30);
+    --color-destructive-foreground:var(--zd5-color);
+    --color-input:var(--rc24);
+    --color-ring:var(--zd11-color);
+    --color-muted:var(--zd9-color);
+    --color-muted-foreground:var(--zd13-color);
+    --color-border:var(--border);
+    --color-card:var(--zd5-color);
+    --color-card-foreground:var(--zd6-color);
+
     --side-barbg:var(--zd12-color);
     --side-bar-text:var(--zd6-color);
     --side-bar-sce-text:var(--zd13-color);
@@ -121,4 +155,16 @@ body {
 .dark {
     --body-bg: var(--zdark-color);
     --body-text: var(--zd5-color);
+
+    --color-background: var(--zdark-color);
+    --color-foreground: var(--zd5-color);
+    --color-secondary: var(--zd12-color);
+    --color-secondary-foreground: var(--zd5-color);
+    --color-accent: var(--zd14-color);
+    --color-accent-foreground: var(--zd5-color);
+    --color-muted: var(--zd12-color);
+    --color-muted-foreground: var(--zd13-color);
+    --color-input: var(--rc25);
+    --color-card: var(--zd12-color);
+    --color-card-foreground: var(--zd5-color);
 }

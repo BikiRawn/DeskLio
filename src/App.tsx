@@ -13,6 +13,7 @@ import type { AppDispatch } from "./store/store"
 import { clearInfo, setUserInfo } from "./store/authSlice"
 import ClientDetails from './pages/ClientDetails'
 import ProjectDetails from "./pages/ProjectDetails"
+import ProtectedRoute from "./components/ProtectedRoute"
 
 function App() {
 
@@ -40,42 +41,42 @@ function App() {
       <>
       <Route path="*" element={<Unauthorised/>}/>
       <Route path="/sign-login" element={<SignUpLogin/>}/>
-      <Route path="/" element={<Layout/>}>
-        <Route path="" element={<Root/>}/>
-        <Route 
-          path="/dashboard" 
+      <Route path="/" element={<Root/>}/>
+      <Route element={<Layout/>}>
+        <Route
+          path="/dashboard"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <Dashboard/>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }/>
         <Route 
           path="/clients" 
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <Clients/>  
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }/>
         <Route 
           path="/projects" 
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <Project/>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }/>
         <Route 
           path="/client/:id" 
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <ClientDetails/>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }/>
         <Route 
           path="/project/:id" 
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <ProjectDetails/>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }/>
       </Route>
       </>

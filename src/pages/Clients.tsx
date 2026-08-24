@@ -8,6 +8,15 @@ import type { AppDispatch, RootState } from '../store/store'
 import { addClient, deleteClient, setClients } from '../store/addClientSlice'
 import { deletePoject } from '../store/addProjectSlice'
 import { useNavigate } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '../components/ui/animated-table-rows'
 
 function Clients() {
     const [loading, setLoading] = useState(true);
@@ -121,63 +130,74 @@ function Clients() {
                     <p className="text-sm text-red-500">{error}</p>
                 )}
 
-                <div className="bg-(--zd5-color) dark:bg-(--zdark-color) rounded-[10px] border border-stone-200 dark:border-(--zd12-color) shadow-sm overflow-hidden">
+                <div className="bg-card rounded-[10px] border border-border/50 shadow-sm overflow-hidden">
                     <div className="max-h-[28em] overflow-y-auto">
-                        <table className="w-full text-left">
-                            <thead className="z-10 sticky top-0 shadow bg-stone-50 dark:bg-(--zd12-color) border-b border-stone-200 dark:border-(--zd12-color)">
-                                <tr>
-                                    <th className="px-6 py-3 dark:text-(--zd5-color) text-xs font-semibold uppercase tracking-wide text-gray-500">Client Name</th>
-                                    <th className="px-6 py-3 dark:text-(--zd5-color) text-xs font-semibold uppercase tracking-wide text-gray-500">Email</th>
-                                    <th className="px-6 py-3 dark:text-(--zd5-color) text-xs font-semibold uppercase tracking-wide text-gray-500">Phone</th>
-                                    <th className="px-6 py-3 dark:text-(--zd5-color) text-xs font-semibold uppercase tracking-wide text-gray-500">Projects</th>
-                                    <th className="px-6 py-3 dark:text-(--zd5-color) text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
-                                </tr>
-                            </thead>
+                        <Table>
+                            <TableHeader className="sticky top-0 z-10 shadow bg-card">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="uppercase tracking-wide text-xs">Client Name</TableHead>
+                                    <TableHead className="uppercase tracking-wide text-xs">Email</TableHead>
+                                    <TableHead className="uppercase tracking-wide text-xs">Phone</TableHead>
+                                    <TableHead className="uppercase tracking-wide text-xs">Projects</TableHead>
+                                    <TableHead className="uppercase tracking-wide text-xs">Action</TableHead>
+                                </TableRow>
+                            </TableHeader>
 
                             {loading ? (
-                                <tbody>
-                                    <tr>
-                                        <td colSpan={5} className="h-36 text-center text-sm text-gray-500 dark:text-(--zd5-color)">
+                                <TableBody>
+                                    <TableRow className="hover:bg-transparent">
+                                        <TableCell colSpan={5} className="h-36 text-center text-sm text-muted-foreground">
                                             Loading clients...
-                                        </td>
-                                    </tr>
-                                </tbody>
+                                        </TableCell>
+                                    </TableRow>
+                                </TableBody>
                             ) : clients && clients.length > 0 ? (
-                                <tbody className="divide-y divide-stone-200 dark:divide-(--zd12-color)">
-                                    {clients.map((prop) => (
-                                        <tr onClick={()=> navigate(`/client/${prop.$id}`)} key={prop.$id} className="group cursor-pointer dark:bg-[#27272a] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                                            <td className="capitalize px-6 py-4 text-sm font-medium text-stone-800 dark:text-(--zd5-color)">{prop.name}</td>
-                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.email}</td>
-                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.phone}</td>
-                                            <td className="px-6 py-4 text-sm text-stone-600 dark:text-(--zd5-color)">{prop.project}</td>
-                                            <td className="px-6 py-4 text-sm text-red-500 dark:text-red-500">
-                                                <button
-                                                    type="button"
-                                                    className="cursor-pointer"
-                                                    onClick={(event) => {
-                                                        event.stopPropagation();
-                                                        void handleDeleteClient(prop.$id);
-                                                    }}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
+                                <TableBody>
+                                    <AnimatePresence>
+                                        {clients.map((prop) => (
+                                            <motion.tr
+                                                key={prop.$id}
+                                                layout
+                                                initial={{ opacity: 0, x: -20 }}
+                                                animate={{ opacity: 1, x: 0 }}
+                                                exit={{ opacity: 0, x: -100 }}
+                                                transition={{ duration: 0.3 }}
+                                                onClick={()=> navigate(`/client/${prop.$id}`)}
+                                                className="group border-b border-border/50 last:border-0 hover:bg-muted/50 transition-colors cursor-pointer"
+                                            >
+                                                <TableCell className="capitalize font-medium text-foreground">{prop.name}</TableCell>
+                                                <TableCell className="text-muted-foreground">{prop.email}</TableCell>
+                                                <TableCell className="text-muted-foreground">{prop.phone}</TableCell>
+                                                <TableCell className="text-muted-foreground">{prop.project}</TableCell>
+                                                <TableCell className="text-red-500 dark:text-red-500">
+                                                    <button
+                                                        type="button"
+                                                        className="cursor-pointer"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
+                                                            void handleDeleteClient(prop.$id);
+                                                        }}
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </TableCell>
+                                            </motion.tr>
+                                        ))}
+                                    </AnimatePresence>
+                                </TableBody>
                             ) : (
-                                <tbody>
-                                    <tr>
-                                        <td colSpan={5} className="h-36">
-                                            <div className="flex flex-col items-center justify-center h-full text-gray-500 gap-2">
+                                <TableBody>
+                                    <TableRow className="hover:bg-transparent">
+                                        <TableCell colSpan={5} className="h-36">
+                                            <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-2">
                                             <p className="text-lg">No Clients Yet</p>
                                             <p className="text-sm">Start by adding your first client.</p>
                                             </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
+                                        </TableCell>
+                                    </TableRow>
+                                </TableBody>
                             )}
-                        </table>
+                        </Table>
                     </div>
                 </div>
                 

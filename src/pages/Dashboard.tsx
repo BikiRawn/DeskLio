@@ -6,7 +6,7 @@ import type {Cards} from "../type/type.tsx"
 import { useSelector } from "react-redux";
 import type { RootState } from "../store/store.ts";
 import UpcomingDeadlines from "../components/UpcomingDeadlines.tsx";
-import DonutTaskChart from "../components/DonutTaskChart.tsx";
+import { GlobeBars } from "../components/ui/cobe-globe-bars.tsx";
 import RecentProject from "../components/RecentProject.tsx";
 // import DashboardSkeleton from "../Loader/DashboardSkeleton.tsx";
 
@@ -77,7 +77,7 @@ function Dashboard() {
         {/* Cards */}
         <div className="w-full h-auto flex p-2.5 rounded-2xl ">
             <div className="w-[30%] flex justify-center items-center">
-                <DonutTaskChart/>
+                <GlobeBars className="w-full max-w-[260px]"/>
             </div>
             <div className="w-[70%]">
                 <StatCard carddata={cards}/>
