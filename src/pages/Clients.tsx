@@ -17,6 +17,7 @@ import {
     TableHeader,
     TableRow,
 } from '../components/ui/animated-table-rows'
+import Headline from '@/components/Headline'
 
 function Clients() {
     const [loading, setLoading] = useState(true);
@@ -121,8 +122,7 @@ function Clients() {
 
                 <div className="flex items-center justify-between">
                     
-                    <h1 className='text-xl uppercase text-stone-800 dark:text-white font-light'>Clients</h1>
-
+                    <Headline text1="Clie" text2="nts" fontWeight="600"/>
                     <ClientAddModal onAddClient={handleAddClient} />
                 </div>
 

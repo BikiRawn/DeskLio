@@ -67,7 +67,7 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
   return (
     <>
       <button
-        className="cursor-pointer px-4 py-2 rounded-lg bg-(--zd11-color) dark:bg-(--zd5-color) hover:bg-(--zd11a-color) dark:hover:bg-(--zd10-color) active:scale-97 text-(--zd5-color) dark:text-(--zd11-color) text-sm font-medium shadow-md shadow-[#155DFC]/30 dark:shadow-(--zd5-color)/30 transition-all"
+        className="cursor-pointer px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 active:scale-97 text-primary-foreground text-sm font-medium shadow-md shadow-primary/30 transition-all"
         onClick={() => setModalOpen(true)}
       >
         + Add Client
@@ -75,24 +75,24 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
-          <div className="fixed inset-0 z-40 bg-gray-900/50 dark:bg-black/70 transition-opacity" />
+          <div className="fixed inset-0 z-40 bg-black/50 dark:bg-black/70 transition-opacity" />
 
           <div className="relative z-50 flex min-h-screen items-center justify-center px-4 py-6">
             <div
               ref={modalRef}
-              className="w-full max-w-lg rounded-2xl bg-white p-6 text-left shadow-2xl dark:bg-(--zd11-color)"
+              className="w-full max-w-112.5 rounded-2xl bg-card p-7 text-left shadow-2xl"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+              <div className="mb-1 flex items-center justify-between">
+                <h3 className="text-2xl font-bold text-foreground">
                   Add Client
                 </h3>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -107,19 +107,19 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
                 </button>
               </div>
 
-              <p className="mb-6 text-sm text-gray-600 dark:text-(--zd5-color)">
+              <p className="mb-7 text-sm text-muted-foreground">
                 Enter client details to add them to your list.
               </p>
 
-              <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+              <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
                 <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="text-sm font-semibold text-foreground">
                     Client Name
                   </label>
                   <input
                     {...register("name", { required: "Name is required" })}
-                    placeholder="Client name"
-                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                    placeholder="Jane Doe"
+                    className="mt-2 w-full rounded-md border border-border/50 bg-transparent px-4 py-2 text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/50 transition"
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>
@@ -127,7 +127,7 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="text-sm font-semibold text-foreground">
                     Email
                   </label>
                   <input
@@ -138,65 +138,58 @@ export default function ClientAddModal({ onAddClient }: ClientAddModalProps) {
                         message: "Invalid email",
                       },
                     })}
-                    placeholder="Clients email"
-                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
+                    placeholder="jane@company.com"
+                    className="mt-2 w-full rounded-md border border-border/50 bg-transparent px-4 py-2 text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/50 transition"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
                   )}
                 </div>
 
-                <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Phone
-                  </label>
-                  <input
-                    type="tel"
-                    {...register("phone", {
-                      required: "Phone is required",
-                      pattern: {
-                        value: /^[0-9]{10}$/,
-                        message: "Enter valid 10 digit number",
-                      },
-                    })}
-                    placeholder="Clients number"
-                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
-                  />
-                  {errors.phone && (
-                    <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>
-                  )}
-                </div>
-                
-                <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Project
-                  </label>
-                  <input
-                    type="number"
-                    {...register("project", { required: "Project is required" })}
-                    placeholder="Client project"
-                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white"
-                  />
-                  {errors.project && (
-                    <p className="mt-1 text-xs text-red-500">{errors.project.message}</p>
-                  )}
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-semibold text-foreground">
+                      Phone
+                    </label>
+                    <input
+                      type="tel"
+                      {...register("phone", {
+                        required: "Phone is required",
+                        pattern: {
+                          value: /^[0-9]{10}$/,
+                          message: "Enter valid 10 digit number",
+                        },
+                      })}
+                      placeholder="98765 43210"
+                      className="mt-2 w-full rounded-md border border-border/50 bg-transparent px-4 py-2 text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/50 transition"
+                    />
+                    {errors.phone && (
+                      <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-foreground">
+                      Project
+                    </label>
+                    <input
+                      type="number"
+                      {...register("project", { required: "Project is required" })}
+                      placeholder="0"
+                      className="mt-2 w-full rounded-md border border-border/50 bg-transparent px-4 py-2 text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/50 transition"
+                    />
+                    {errors.project && (
+                      <p className="mt-1 text-xs text-red-500">{errors.project.message}</p>
+                    )}
+                  </div>
                 </div>
 
-                <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                  <button
-                    type="button"
-                    onClick={closeModal}
-                    className="rounded-lg border border-gray-300 bg-white px-5 py-2.5 font-medium text-gray-700 transition hover:bg-gray-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-gray-200 dark:hover:bg-zinc-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="rounded-lg bg-[#155DFC] px-5 py-2.5 font-semibold text-white transition hover:bg-[#0F4CD7]"
-                  >
-                    Save Client
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="mt-1 w-full rounded-md bg-foreground px-5 py-2.5 font-semibold text-background transition hover:opacity-90"
+                >
+                  Save Client
+                </button>
               </form>
             </div>
           </div>

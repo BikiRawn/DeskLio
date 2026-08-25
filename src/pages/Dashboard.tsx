@@ -8,6 +8,7 @@ import type { RootState } from "../store/store.ts";
 import UpcomingDeadlines from "../components/UpcomingDeadlines.tsx";
 import { GlobeBars } from "../components/ui/cobe-globe-bars.tsx";
 import RecentProject from "../components/RecentProject.tsx";
+import Headline from "@/components/Headline.tsx";
 // import DashboardSkeleton from "../Loader/DashboardSkeleton.tsx";
 
 function Dashboard() {
@@ -72,7 +73,8 @@ function Dashboard() {
   return (
     <>
       <Container classname={'py-8 px-12'}>
-        <h1 className="text-xl uppercase text-(--zd6-color) dark:text-(--zd5-color) font-light">Dashboard</h1>
+        
+        <Headline text1="Dash" text2="board" fontWeight="600"/>
         
         {/* Cards */}
         <div className="w-full h-auto flex p-2.5 rounded-2xl ">
@@ -87,9 +89,8 @@ function Dashboard() {
 
         {/* Project Data Tabel */}
             <div className="flex justify-between items-center mb-1 mt-10">
-                <h2 className="text-xl uppercase font-light text-(--zd6-color) dark:text-(--zd5-color) mb-4">
-                    Recent Projects
-                </h2>
+
+                <Headline gap='1' text1="Recent" text2="Projects" fontWeight="600"/>
 
                 {/* <button className="text-sm text-(--zd6-color) dark:text-(--zd5-color) hover:underline">
                     View All
@@ -98,7 +99,7 @@ function Dashboard() {
             <div className="h-5"></div>
             <RecentProject />
             <div className="my-18">
-                <h1 className="text-xl mb-6 text-(--zd6-color) dark:text-(--zd5-color) uppercase font-light">Upcoming Deadlines</h1>
+                <Headline gap="1" text1="Upcoming" text2="Deadlines" fontWeight="600"/>
                 <UpcomingDeadlines/>
             </div>
         {/* Project Data Tabel */}
