@@ -5,7 +5,7 @@ import { AnimatedGroup } from '@/components/ui/animated-group'
 import { cn } from '@/lib/utils'
 import type { Variants } from 'framer-motion'
 import Logo from "../Logo";
-import DarkMode from '../DarkMode'
+// import DarkMode from '../DarkMode'
 import heroScreen from '@/assets/images/DeskLio-ov.png'
 import { FlowButton } from '../ui/flow-button'
 import {Sparkles} from 'lucide-react'
@@ -305,9 +305,9 @@ const HeroHeader = () => {
                         <div className="bg-background group-data-[state=active]:block lg:group-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border p-6 shadow-2xl shadow-zinc-300/20 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
                             
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                                <div className='flex justify-center items-center'>
+                                {/* <div className='flex justify-center items-center'>
                                     <DarkMode />
-                                </div>
+                                </div> */}
 
                                 {/* <Link to='/sign-login' className="flex items-center gap-2 bg-(--top-welcm-bg) text-(--zd11-color) px-4 py-1 rounded-full text-sm font-medium">
                                     <span>Let's Start</span>

@@ -1,5 +1,5 @@
 import { TbHeartHandshake } from "react-icons/tb";
-import DarkMode from "./DarkMode";
+// import DarkMode from "./DarkMode";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { useSelector } from "react-redux";
@@ -36,9 +36,9 @@ function Topbar() {
       {/* Right Section */}
       <div className="flex items-center gap-4">
 
-        <div>
+        {/* <div>
           <DarkMode />
-        </div>
+        </div> */}
       {!userStatus &&
         <Link to='/sign-login' className="flex items-center gap-2 bg-(--top-welcm-bg) text-(--zd11-color) px-4 py-1 rounded-full text-sm font-medium">
           <span>Let's Start</span>
