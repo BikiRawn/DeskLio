@@ -32,6 +32,7 @@ function Spinner() {
 export default function SignUpLogin() {
   const [loading, setLoading] = useState(false)
   const [isLogin, setIsLogin] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null)
   const dispatch = useDispatch<AppDispatch>()
   const navigate = useNavigate()
 
@@ -41,6 +42,7 @@ export default function SignUpLogin() {
   const handleSignup:SubmitHandler<SignupFormData> = async (data) => {
     try {
       setLoading(true)
+      setAuthError(null)
       await appwriteService.createAccount(data)
       const user = await appwriteService.getCurrentUser()
 
@@ -50,6 +52,7 @@ export default function SignUpLogin() {
       }
     } catch (error) {
       console.log(`Error From Sign up ${error}`);
+      setAuthError(error instanceof Error ? error.message : 'Failed to create account')
     }finally{
       setLoading(false)
     }
@@ -58,6 +61,7 @@ export default function SignUpLogin() {
   const handleLogin:SubmitHandler<LoginFormData> = async (data) => {
     try {
       setLoading(true)
+      setAuthError(null)
       await appwriteService.login(data)
       const user = await appwriteService.getCurrentUser()
 
@@ -67,6 +71,7 @@ export default function SignUpLogin() {
       }
     } catch (error) {
       console.log(`Error From Login ${error}`);
+      setAuthError(error instanceof Error ? error.message : 'Failed to log in')
     }finally{
       setLoading(false)
     }
@@ -83,6 +88,12 @@ export default function SignUpLogin() {
             {isLogin ? "Welcome Back" : "Create an account"}
           </h2>
 
+          {authError && (
+            <p className="mb-5 rounded-lg border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 px-4 py-2.5 text-sm text-red-600 dark:text-red-400">
+              {authError}
+            </p>
+          )}
+
           {!isLogin ? (
             <form onSubmit={signupForm.handleSubmit(handleSignup)} className="flex flex-col gap-5">
               <div>
@@ -91,6 +102,7 @@ export default function SignUpLogin() {
                   type="text"
                   placeholder="Enter your name"
                   {...signupForm.register("name",{required:'Name is required'})}
+                  error={signupForm.formState.errors.name?.message}
                   className={fieldClassName}
                 />
               </div>
@@ -107,6 +119,7 @@ export default function SignUpLogin() {
                       message:"Enter a valid email address"
                     }
                   })}
+                  error={signupForm.formState.errors.email?.message}
                   className={fieldClassName}
                 />
               </div>
@@ -116,7 +129,14 @@ export default function SignUpLogin() {
                 <Input
                   type="password"
                   placeholder="••••••••"
-                  {...signupForm.register("password", {required:'Password is required'})}
+                  {...signupForm.register("password", {
+                    required:'Password is required',
+                    minLength:{
+                      value:8,
+                      message:"Password must be at least 8 characters"
+                    }
+                  })}
+                  error={signupForm.formState.errors.password?.message}
                   className={fieldClassName}
                 />
               </div>
@@ -150,6 +170,7 @@ export default function SignUpLogin() {
                       message:"Enter a valid email address"
                     }
                   })}
+                  error={loginForm.formState.errors.email?.message}
                   className={fieldClassName}
                 />
               </div>
@@ -160,6 +181,7 @@ export default function SignUpLogin() {
                   type="password"
                   placeholder="••••••••"
                   {...loginForm.register("password", {required:'Password is required'})}
+                  error={loginForm.formState.errors.password?.message}
                   className={fieldClassName}
                 />
               </div>
@@ -186,7 +208,10 @@ export default function SignUpLogin() {
             <button
               type="button"
               className="ml-2 text-gray-900 dark:text-white font-medium cursor-pointer hover:underline underline-offset-4"
-              onClick={() => setIsLogin(!isLogin)}
+              onClick={() => {
+                setIsLogin(!isLogin)
+                setAuthError(null)
+              }}
             >
               {isLogin ? "Sign Up" : "Login"}
             </button>

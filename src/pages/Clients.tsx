@@ -121,7 +121,7 @@ function Clients() {
 
                 <div className="flex items-center justify-between">
                     
-                    <h1 className='text-2xl text-stone-800 dark:text-white font-medium'>Clients</h1>
+                    <h1 className='text-xl uppercase text-stone-800 dark:text-white font-light'>Clients</h1>
 
                     <ClientAddModal onAddClient={handleAddClient} />
                 </div>

@@ -72,12 +72,12 @@ function Dashboard() {
   return (
     <>
       <Container classname={'py-8 px-12'}>
-        <h1 className="text-2xl text-(--zd6-color) dark:text-(--zd5-color) font-medium">Dashboard</h1>
+        <h1 className="text-xl uppercase text-(--zd6-color) dark:text-(--zd5-color) font-light">Dashboard</h1>
         
         {/* Cards */}
         <div className="w-full h-auto flex p-2.5 rounded-2xl ">
             <div className="w-[30%] flex justify-center items-center">
-                <GlobeBars className="w-full max-w-[260px]"/>
+                <GlobeBars className="w-full max-w-65"/>
             </div>
             <div className="w-[70%]">
                 <StatCard carddata={cards}/>
@@ -87,7 +87,7 @@ function Dashboard() {
 
         {/* Project Data Tabel */}
             <div className="flex justify-between items-center mb-1 mt-10">
-                <h2 className="text-2xl font-medium text-(--zd6-color) dark:text-(--zd5-color) mb-4">
+                <h2 className="text-xl uppercase font-light text-(--zd6-color) dark:text-(--zd5-color) mb-4">
                     Recent Projects
                 </h2>
 
@@ -98,7 +98,7 @@ function Dashboard() {
             <div className="h-5"></div>
             <RecentProject />
             <div className="my-18">
-                <h1 className="text-2xl mb-6 text-(--zd6-color) dark:text-(--zd5-color) font-medium">Upcoming Deadlines</h1>
+                <h1 className="text-xl mb-6 text-(--zd6-color) dark:text-(--zd5-color) uppercase font-light">Upcoming Deadlines</h1>
                 <UpcomingDeadlines/>
             </div>
         {/* Project Data Tabel */}
